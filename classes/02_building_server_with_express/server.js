@@ -1,14 +1,27 @@
-const http = require('http') // http module required
+const express = require('express')
 
-const server = http.createServer((req, res) => { // server created
-    res.end('Hello World from server')
-    console.log(req.url)
+// express's app instance
+const app = express()
+
+// api
+// /GET /home -> Welcome to home page
+app.get("/home",(req,res) => {
+    res.send("Welcome to home page")
 })
 
-server.listen(3000, () => { // server listening
+// /GET /about -> Welcome to about page
+app.get("/about",(req,res) => {
+    res.send("Welcome to about page")
+    console.log(req.ip)
+})
+
+// listen to request
+app.listen(3000, () => {
     console.log('Server running on port 3000')
 })
 
-// server : basically who servers the requests that's it.
-// request : what the client sends to the server
-// response : what the server sends back to the client
+
+// request : object containing information about the incoming request
+// response : object containing information about the outgoing response
+
+// api : endpoint that allows clients to interact with the server (two application ko communicate karne ke liye)
